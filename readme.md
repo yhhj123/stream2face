@@ -57,12 +57,18 @@ Open http://localhost:7860 in your browser.
 
 **快速开始** (详见 [VOICE_QUICKSTART.md](VOICE_QUICKSTART.md)):
 
-1. 下载 RVC 模型 (推荐 https://www.aihub.wtf/)
+1. **下载 RVC 模型** (推荐来源):
+   - HuggingFace: https://huggingface.co/models?search=rvc
+   - Weights.gg: https://weights.gg/
+   - 百度网盘/阿里云盘: 搜索 "RVC 模型"
+
 2. 将 `.pth` 和 `.index` 文件放到 `stream2face/models/rvc/`
+
 3. 启动应用，在 Web UI 中:
    - 启用 "Enable Voice Change"
    - 选择你的模型
    - 调整音高偏移 (Pitch Shift)
+
 4. 点击 Start 开始
 
 **辅助工具**:

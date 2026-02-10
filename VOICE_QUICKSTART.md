@@ -11,30 +11,75 @@
 
 ### 快速方法（5 分钟）
 
-1. **访问 AI Hub**: https://www.aihub.wtf/
-   - 搜索 "RVC"
-   - 选择一个评分高的模型
-   - 下载 `.pth` 和 `.index` 文件
+#### 方法 1: HuggingFace（推荐，最稳定）
 
-2. **放置文件**:
+**示例：下载一个测试模型**
+
+1. **访问 HuggingFace RVC 模型搜索页**:
+   ```
+   https://huggingface.co/models?search=rvc
+   ```
+
+2. **选择一个模型** (示例):
+   - 搜索 "rvc model" 或 "voice conversion"
+   - 选择一个有 `.pth` 文件的模型
+   - 例如搜索: "rvc female", "rvc male", "rvc anime" 等
+
+3. **下载模型文件**:
+   - 进入模型页面
+   - 点击 "Files and versions" 标签
+   - 找到 `.pth` 文件并点击下载 (通常 50-200 MB)
+   - 如果有 `.index` 文件也一并下载 (可选，提升质量)
+
+4. **重命名文件** (重要):
+   - 将下载的文件重命名为简单的名称
+   - 例如: `my_voice.pth` 和 `my_voice.index`
+   - 确保 `.pth` 和 `.index` 文件名相同（除扩展名）
+
+**其他 HuggingFace 资源**:
+- RVC 官方: https://huggingface.co/lj1995/VoiceConversionWebUI
+- 预训练模型: https://huggingface.co/Kit-Lemonfoot/RVC_HuBert
+- 直接搜索: https://huggingface.co/models?search=rvc+pretrained
+
+#### 方法 2: 百度网盘/Google Drive
+
+许多 RVC 模型通过网盘分享，搜索关键词：
+- "RVC 模型下载"
+- "RVC voice model"
+- "语音转换模型"
+
+#### 方法 3: GitHub Releases
+
+一些项目在 GitHub 上提供预训练模型：
+- https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI
+- 查看 Releases 或 Issues 中的模型分享
+
+#### 方法 4: Weights.gg
+
+- https://weights.gg/
+- 搜索 "RVC" 或 "voice conversion"
+
+3. **放置文件**:
    ```
    stream2face/models/rvc/
    ├── voice_model.pth      # 模型权重
    └── voice_model.index    # 索引文件（可选）
    ```
 
-3. **验证安装**:
+4. **验证安装**:
    ```bash
    python scripts/download_rvc_model.py
    ```
 
 ### 推荐的测试模型
 
-| 平台 | 链接 | 说明 |
-|------|------|------|
-| AI Hub | https://www.aihub.wtf/ | 最多模型，质量高 |
-| HuggingFace | https://huggingface.co/models?search=rvc | 官方和社区模型 |
-| Weights.gg | https://weights.gg/ | 易于下载 |
+| 平台 | 链接 | 可访问性 | 说明 |
+|------|------|----------|------|
+| **HuggingFace** | https://huggingface.co/models?search=rvc | ⭐⭐⭐⭐⭐ | 最稳定，官方和社区模型 |
+| **Weights.gg** | https://weights.gg/ | ⭐⭐⭐⭐ | 易于下载 |
+| GitHub | 各项目 Releases | ⭐⭐⭐⭐ | 开源项目分享 |
+| 百度网盘 | 搜索获取 | ⭐⭐⭐ | 中文社区分享 |
+| AI Hub | https://www.aihub.wtf/ | ⭐⭐ | 可能无法访问 |
 
 ## 🎮 使用变声功能
 

@@ -17,14 +17,33 @@ RVC (Retrieval-based Voice Conversion) 是一个基于检索的语音转换技�
 
 从以下来源下载现成的模型：
 
-#### 官方模型库
-- **GitHub**: [RVC-Project/Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI)
-- **HuggingFace**: [搜索 "RVC model"](https://huggingface.co/models?search=rvc)
+#### 官方和推荐来源（按可访问性排序）
 
-#### 社区模型
-- **AI Hub**: https://www.aihub.wtf/ (大量角色模型)
-- **Weights.gg**: https://weights.gg/ (RVC 模型分享)
-- **Reddit r/voiceconversion**: 社区分享的模型
+1. **HuggingFace** ⭐⭐⭐⭐⭐ (最推荐)
+   - 主页: https://huggingface.co/models?search=rvc
+   - RVC 官方模型: https://huggingface.co/lj1995/VoiceConversionWebUI
+   - 预训练模型: https://huggingface.co/Kit-Lemonfoot/RVC_HuBert
+   - 优点: 稳定、可靠、下载速度快
+
+2. **GitHub Releases** ⭐⭐⭐⭐
+   - RVC 项目: https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI
+   - 查看 Releases 和 Issues 获取模型链接
+   - 搜索关键词: "RVC pretrained models"
+
+3. **Weights.gg** ⭐⭐⭐⭐
+   - https://weights.gg/
+   - 搜索 "RVC" 或 "voice conversion"
+   - 易于下载和分享
+
+4. **百度网盘/阿里云盘** ⭐⭐⭐
+   - 搜索关键词: "RVC 模型下载"、"语音转换模型"
+   - B站、知乎等平台有分享链接
+   - 适合国内用户
+
+5. **社区论坛**
+   - Reddit: r/VoiceConversion
+   - Discord: RVC Project 社区
+   - 各类 AI 技术交流群
 
 #### 推荐的测试模型
 以下是一些质量较好的公开模型：

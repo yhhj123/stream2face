@@ -1,0 +1,65 @@
+# stream2face RTMP 测试配置示例
+
+# 场景 1: RTMP 输入 → 处理 → 虚拟摄像头输出
+input:
+  type: rtmp
+  rtmp_url: "rtmp://localhost:1935/live/input"
+
+face_swap:
+  enabled: true
+  target_face_image: "path/to/target_face.jpg"
+  enhancer_enabled: false
+
+voice:
+  enabled: true
+  rvc_model_path: "stream2face/models/rvc/G_RigelFT_40k_9801520.pth"
+  f0_up_key: 0  # 根据需要调整音高
+
+output:
+  virtual_camera_enabled: true
+  rtmp_enabled: false
+
+---
+
+# 场景 2: 摄像头输入 → 处理 → RTMP 输出
+input:
+  type: webcam
+  webcam_index: 0
+
+face_swap:
+  enabled: true
+  target_face_image: "path/to/target_face.jpg"
+
+voice:
+  enabled: true
+  rvc_model_path: "stream2face/models/rvc/G_RigelFT_40k_9801520.pth"
+  f0_up_key: 12  # 男声转女声
+
+output:
+  virtual_camera_enabled: false
+  rtmp_enabled: true
+  rtmp_url: "rtmp://localhost:1935/live/output"
+  rtmp_fps: 30
+  rtmp_bitrate: "2500k"
+
+---
+
+# 场景 3: RTMP 输入 → 处理 → RTMP 输出（直播转播）
+input:
+  type: rtmp
+  rtmp_url: "rtmp://localhost:1935/live/source"
+
+face_swap:
+  enabled: true
+  target_face_image: "path/to/target_face.jpg"
+
+voice:
+  enabled: true
+  rvc_model_path: "stream2face/models/rvc/G_RigelFT_40k_9801520.pth"
+
+output:
+  virtual_camera_enabled: false
+  rtmp_enabled: true
+  rtmp_url: "rtmp://localhost:1935/live/processed"
+  rtmp_fps: 30
+  rtmp_bitrate: "3000k"

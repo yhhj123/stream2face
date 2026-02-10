@@ -16,3 +16,4 @@ stream2face/models/*
 *.index
 .claude/
 .gradio/
+rtmp-recordings/

@@ -1,0 +1,13 @@
+numpy>=1.24,<2.0
+opencv-python-headless>=4.8
+pyyaml>=6.0
+# insightface>=0.7.3  # Requires Microsoft C++ Build Tools
+onnxruntime-gpu>=1.16
+sounddevice>=0.4
+scipy>=1.11
+pyvirtualcam>=0.10
+gradio>=4.0
+torch>=2.1,<2.5
+torchaudio>=2.1,<2.5
+psutil>=5.9
+# rvc-python>=0.1.0  # Optional dependency

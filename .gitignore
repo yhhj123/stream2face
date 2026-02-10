@@ -15,3 +15,4 @@ stream2face/models/*
 *.pth
 *.index
 .claude/
+.gradio/

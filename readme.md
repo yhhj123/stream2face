@@ -55,9 +55,21 @@ Open http://localhost:7860 in your browser.
 
 ### Voice Conversion
 
-1. Place RVC model files (.pth + .index) in `stream2face/models/rvc/`
-2. Enable Voice Change in the web UI
-3. Select your voice model from the dropdown
+**快速开始** (详见 [VOICE_QUICKSTART.md](VOICE_QUICKSTART.md)):
+
+1. 下载 RVC 模型 (推荐 https://www.aihub.wtf/)
+2. 将 `.pth` 和 `.index` 文件放到 `stream2face/models/rvc/`
+3. 启动应用，在 Web UI 中:
+   - 启用 "Enable Voice Change"
+   - 选择你的模型
+   - 调整音高偏移 (Pitch Shift)
+4. 点击 Start 开始
+
+**辅助工具**:
+```bash
+# 检查模型和获取下载指南
+python scripts/download_rvc_model.py
+```
 
 ## Documentation
 

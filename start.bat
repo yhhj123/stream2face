@@ -1,0 +1,18 @@
+@echo off
+echo ========================================
+echo stream2face - Real-time Face Swap
+echo ========================================
+echo.
+echo Starting application...
+echo Web UI will be available at:
+echo   Local: http://localhost:7861
+echo   Share: (check terminal output)
+echo.
+echo Press Ctrl+C to stop
+echo.
+
+cd /d "%~dp0"
+call .venv\Scripts\activate.bat
+python run.py
+
+pause

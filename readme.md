@@ -59,12 +59,23 @@ Open http://localhost:7860 in your browser.
 2. Enable Voice Change in the web UI
 3. Select your voice model from the dropdown
 
+## Documentation
+
+完整文档位于 `docs/` 目录:
+
+- **[架构设计](docs/ARCHITECTURE.md)** - 系统设计和技术架构
+- **[API 文档](docs/API.md)** - 完整 API 参考
+- **[开发指南](docs/DEVELOPMENT.md)** - 开发环境设置和贡献指南
+- **[配置指南](docs/CONFIGURATION.md)** - 详细配置说明和场景示例
+- **[故障排查](docs/TROUBLESHOOTING.md)** - 常见问题解决方案
+
 ## Project Structure
 
 ```
 stream2face/
 ├── run.py                    # Entry point
 ├── config.yaml               # Configuration
+├── docs/                     # Documentation
 ├── stream2face/
 │   ├── app.py                # Gradio Web UI
 │   ├── config.py             # Configuration loader
@@ -76,3 +87,11 @@ stream2face/
 │   ├── utils/                # Utilities
 │   └── models/               # Model weights (gitignored)
 ```
+
+## License
+
+MIT License - see LICENSE file for details
+
+## Contributing
+
+Contributions are welcome! Please read [DEVELOPMENT.md](docs/DEVELOPMENT.md) for development guidelines.

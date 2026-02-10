@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import shutil
 import subprocess
 import threading
 
@@ -28,8 +29,13 @@ class RTMPSource(InputSource):
         if not self._url:
             raise ValueError("RTMP URL is empty")
 
+        # Find ffmpeg executable
+        ffmpeg_path = shutil.which("ffmpeg")
+        if not ffmpeg_path:
+            raise FileNotFoundError("ffmpeg not found in PATH. Please install FFmpeg.")
+
         cmd = [
-            "ffmpeg",
+            ffmpeg_path,
             "-loglevel", "error",
             "-i", self._url,
             "-f", "rawvideo",

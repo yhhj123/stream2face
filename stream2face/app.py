@@ -89,6 +89,9 @@ def _refresh_preview() -> tuple[np.ndarray | None, str]:
 
 def build_ui() -> gr.Blocks:
     """Build the Gradio web interface."""
+    # Load config for default values
+    config = load_config()
+
     with gr.Blocks(title="stream2face", theme=gr.themes.Soft()) as demo:
         gr.Markdown("# stream2face")
         gr.Markdown("Real-time face swap and voice conversion for streaming")
@@ -100,11 +103,14 @@ def build_ui() -> gr.Blocks:
                 input_type = gr.Radio(
                     ["webcam", "rtmp", "file"],
                     label="Source",
-                    value="webcam",
+                    value=config.input.type,
                 )
-                webcam_index = gr.Number(label="Webcam Index", value=0, precision=0)
+                webcam_index = gr.Number(label="Webcam Index", value=config.input.webcam_index, precision=0)
                 rtmp_url_in = gr.Textbox(
-                    label="RTMP Input URL", placeholder="rtmp://...", visible=False
+                    label="RTMP Input URL",
+                    placeholder="rtmp://...",
+                    value=config.input.rtmp_url,
+                    visible=config.input.type == "rtmp"
                 )
                 file_input = gr.File(
                     label="Video File", file_types=["video"], visible=False
@@ -125,7 +131,7 @@ def build_ui() -> gr.Blocks:
                 )
 
                 gr.Markdown("### Face Swap")
-                face_enabled = gr.Checkbox(label="Enable", value=True)
+                face_enabled = gr.Checkbox(label="Enable", value=config.face_swap.enabled)
                 target_face = gr.Image(
                     label="Target Face (upload photo)", type="filepath"
                 )
@@ -133,7 +139,7 @@ def build_ui() -> gr.Blocks:
                     label="Face Status", interactive=False, value="No face loaded"
                 )
                 enhance_enabled = gr.Checkbox(
-                    label="Face Enhancement (GFPGAN)", value=True
+                    label="Face Enhancement (GFPGAN)", value=config.face_swap.enhancer_enabled
                 )
 
                 target_face.change(
@@ -178,8 +184,12 @@ def build_ui() -> gr.Blocks:
                 )
 
                 gr.Markdown("### Output")
-                vcam_enabled = gr.Checkbox(label="Virtual Camera (OBS)", value=True)
-                rtmp_out = gr.Textbox(label="RTMP Output URL", placeholder="rtmp://...")
+                vcam_enabled = gr.Checkbox(label="Virtual Camera (OBS)", value=config.output.virtual_camera)
+                rtmp_out = gr.Textbox(
+                    label="RTMP Output URL",
+                    placeholder="rtmp://...",
+                    value=config.output.rtmp_url
+                )
 
                 with gr.Row():
                     start_btn = gr.Button("Start", variant="primary", scale=2)

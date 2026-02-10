@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import shutil
 import subprocess
 
 import numpy as np
@@ -28,8 +29,13 @@ class RTMPOutput(OutputSink):
         self._width = width
         self._height = height
 
+        # Find ffmpeg executable
+        ffmpeg_path = shutil.which("ffmpeg")
+        if not ffmpeg_path:
+            raise FileNotFoundError("ffmpeg not found in PATH. Please install FFmpeg.")
+
         cmd = [
-            "ffmpeg",
+            ffmpeg_path,
             "-y",
             "-loglevel", "error",
             # Input: raw video from pipe
